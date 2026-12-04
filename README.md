@@ -38,3 +38,19 @@ python3 scripts/fetch_oni.py
 
 지점을 더하려면 `scripts/fetch_kma_daily.py`의 `STATIONS`에 지점번호를 넣으세요
 (지점번호는 날씨누리 과거관측 페이지의 지점 목록에 있습니다).
+
+## 젤리셔스 게시판 버전 (`jelly/`)
+게시판: https://board.jamb.kr/b/JWGxaSj9bj
+
+- **1페이지 · 기온 데이터 비교**: 위 앱을 젤리셔스 맞춤 화면에 맞게 다시 꾸민 화면 (지점 13곳)
+- **2페이지 · 탐구 활동지**: 질문 7개에 답을 써서 게시판 카드로 올리고(`jelly.post`), 친구들 답과
+  우리 반의 2026-27 겨울 기온 예측을 모아 봅니다. 카드 제목 규칙: `1. 관찰하기`, `5. 예측 · 서울 0.8℃`
+
+맞춤 화면 안에서는 fetch 가 막혀 있어서, 자료(`kma-data.js`)와 화면 코드(`page1.app.js`, `page2.app.js`)를
+이 공개 저장소에서 jsDelivr 로 불러옵니다. 게시판에는 그 스크립트를 부르는 작은 HTML(`board-page1.html`,
+`board-page2.html`)만 올라가 있습니다. 주소는 커밋 번호로 고정돼 있어 저장소가 바뀌어도 화면은 그대로입니다.
+
+자료를 새로 받은 뒤 게시판을 바꾸는 순서:
+1. `python3 scripts/fetch_kma_daily.py --cache /tmp/kma_cache` 와 `python3 scripts/fetch_oni.py`
+2. `python3 jelly/build.py` → 커밋·푸시 → 그 커밋 번호를 `--sha` 로 다시 빌드 → 커밋·푸시
+3. 그 커밋 번호를 `--app-sha` 로 다시 빌드해 `board-page*.html` 을 만들고, 그 내용을 맞춤 화면으로 올립니다.
