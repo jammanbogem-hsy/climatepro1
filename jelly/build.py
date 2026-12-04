@@ -32,7 +32,7 @@ def encode(d):
                 q = round(x * 10)
                 t = a["tavg"][i]
                 raw += struct.pack("<h", q - round(t * 10) if t is not None else q)
-    return base64.b64encode(gzip.compress(bytes(raw), 9)).decode()
+    return base64.b64encode(gzip.compress(bytes(raw), 9, mtime=0)).decode()
 
 
 def summary(d):
