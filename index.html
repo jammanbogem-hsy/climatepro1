@@ -203,7 +203,7 @@ let D=null,ONI=null,S0=0,LAST=0;
 const st={stn:"108",v:"tavg",view:"year",sm:7,sel:{year:null,winter:null},win:{year:null,winter:null},focus:null};
 const VN={tavg:"평균기온",tmax:"최고기온",tmin:"최저기온"};
 const f1=x=>x==null||isNaN(x)?"–":(Math.round(x*10)/10).toFixed(1);
-const sg=x=>(x>0?"+":x<0?"−":"±")+f1(Math.abs(x));
+const sg=x=>{const r=Math.round(x*10)/10;return(r>0?"+":r<0?"−":"±")+f1(Math.abs(r))};
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)};
 const RAMP_L=["#9dc8f7","#84b9f3","#6aabf1","#519ced","#338ced","#257de0","#2370cd","#1b64be","#1757ac","#0f4a96","#0e3d7e"];
 const RAMP_D=["#1757ac","#1b64be","#2370cd","#257de0","#338ced","#519ced","#6aabf1","#84b9f3","#9dc8f7","#b6d5f8","#cce3fd"];

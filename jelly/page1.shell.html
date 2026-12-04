@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 동네 기온 10년</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap">
+<style>
+/* VOICE playful classroom jelly board for 5th graders, but the numbers stay exact
+   IDEA a jar of jelly candies on an observation desk: every control and figure is a glossy jelly piece, the chart is the clear glass sheet
+   PICTURE the big overlay chart of each year's temperature, 2026 as a thick strawberry-red line
+   COLOUR lavender-ice ground, white glass panels, grape ink for UI, blueberry ramp for past years, strawberry for 2026, lemon/mint/peach tiles
+   TYPE Jua for titles and big numbers, Nanum Gothic for text
+   LAYOUT title + 4 candy tiles, controls jar, full-width chart, then compare table + range, then El Nino panel, then go-to-page-2 band */
+:root{color-scheme:light;--bg:#f3f0ff;--ink:#2a2346;--mut:#6b6488;--rule:#e6e1f7;--panel:#ffffff;--grape:#6c4dff;--grape2:#e9e3ff;--red:#ff3158;--blue:#2f6fe4;--grey:#b9b3d1;--band:#e8f0ff;--lemon:#fff4c2;--mint:#d6f7ec;--peach:#ffe3d6;--straw:#ffe0e7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(1200px 500px at 10% -10%,#ffe9f3 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e3f3ff 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 "Nanum Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.band{padding:clamp(18px,2.6vw,36px) 0}
+h1,h2,h3,.kf b,.chip,.seg button,.btn,.pre,.jua{font-family:Jua,"Nanum Gothic",sans-serif;font-weight:400}
+h1{font-size:clamp(28px,4.2vw,46px);line-height:1.15;letter-spacing:-.01em;margin:6px 0 8px;text-wrap:balance}
+h1 .hot{color:var(--red)}
+h2{font-size:clamp(23px,2.8vw,32px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+.lede{color:var(--mut);font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;color:var(--mut);box-shadow:0 3px 0 var(--grape2)}
+.pill i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,transparent 19%),linear-gradient(160deg,#ff7a95,#ff3158);display:block}
+.jel{background:var(--panel);border-radius:26px;box-shadow:inset 0 2px 0 #fff,0 7px 0 var(--grape2),0 18px 36px rgba(76,56,170,.10);padding:clamp(14px,2vw,24px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.6em),1fr));gap:14px;margin-top:16px}
+.kf{position:relative;border-radius:22px;padding:14px 16px 12px;overflow:hidden;box-shadow:inset 0 3px 0 rgba(255,255,255,.8),0 5px 0 rgba(42,35,70,.08)}
+.kf::after{content:"";position:absolute;left:14px;right:40%;top:7px;height:9px;border-radius:9px;background:rgba(255,255,255,.75)}
+.kf:nth-child(1){background:var(--straw)}.kf:nth-child(2){background:#dfeaff}.kf:nth-child(3){background:var(--mint)}.kf:nth-child(4){background:var(--lemon)}
+.kf b{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1.15;white-space:nowrap;margin-top:6px}
+.kf span{font-size:14px;color:var(--mut);display:block}
+.kf .up{color:#e0193f}.kf .dn{color:var(--blue)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:0 0 12px}
+.ctl label,.lab{display:block;font-size:14px;color:var(--mut);margin-bottom:5px;font-weight:700}
+select{font:inherit;font-size:17px;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--grape2);border-radius:16px;padding:8px 34px 8px 14px;min-height:48px}
+.seg{display:inline-flex;gap:6px;background:var(--grape2);border-radius:18px;padding:5px}
+.seg button{font-size:17px;border:0;background:transparent;color:var(--ink);padding:0 14px;min-height:40px;border-radius:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--grape);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #4a2fd6}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.chip{font-size:16px;display:inline-flex;align-items:center;gap:8px;border:0;background:#f4f2fb;color:#9a94b5;border-radius:999px;padding:0 14px 0 8px;min-height:40px;cursor:pointer;box-shadow:0 3px 0 #e2ddf3;transition:transform .12s}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--c);opacity:.3;box-shadow:inset 0 3px 0 rgba(255,255,255,.55)}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--grape2),0 0 0 2px var(--grape2)}
+.chip[aria-pressed=true] i{opacity:1}
+.chip:active{transform:translateY(2px)}
+.chip small{font-size:12px;padding:1px 6px;border-radius:8px;background:#f1eefc;color:var(--mut)}
+.chip small.e{background:var(--straw);color:#d0143a}.chip small.l{background:#dfeaff;color:var(--blue)}
+.pre{font-size:15px;border:0;background:#fff;color:var(--grape);border-radius:999px;cursor:pointer;padding:0 14px;min-height:38px;box-shadow:0 3px 0 var(--grape2)}
+.pre:active{transform:translateY(2px);box-shadow:0 1px 0 var(--grape2)}
+.fig{position:relative;height:clamp(330px,54vh,540px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y}
+.fig.sm{height:clamp(260px,34vh,360px)}
+svg text{font:13px "Nanum Gothic",sans-serif;font-weight:700;fill:var(--mut);paint-order:stroke;stroke:#fff;stroke-width:4px}
+svg text.lbl{font:16px Jua,sans-serif}
+.tip{position:absolute;pointer-events:none;background:#fff;border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.5;box-shadow:0 4px 0 var(--grape2),0 10px 24px rgba(42,35,70,.16);min-width:150px;z-index:3;display:none}
+.tip b{display:block;font:17px Jua,sans-serif;margin-bottom:2px}
+.tip div{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.tip div i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.tip div span{flex:1}
+.tip .cur{font-weight:800;color:var(--red)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.panel{background:#f7f5ff;border-radius:22px;padding:16px 18px}
+.rng{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;margin:6px 0 6px}
+.rng output{font:19px Jua,sans-serif;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--grape);min-height:36px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mut);font-weight:800;text-align:right;padding:6px 8px;border-bottom:3px solid var(--grape2);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+td.bar{width:32%;padding:6px 4px}
+.bw{position:relative;height:16px}
+.bw::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;border-left:2px dotted var(--grey)}
+.bw i{position:absolute;top:0;height:16px;border-radius:8px;background:var(--c);box-shadow:inset 0 3px 0 rgba(255,255,255,.45)}
+tr.off td{color:#aaa4c4}
+tr.off .bw i{opacity:.35}
+tr.cur td{font-weight:800;color:var(--red)}
+.tag{font-size:11px;color:var(--mut);font-weight:400;margin-left:4px}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:linear-gradient(135deg,#7a5cff,#5a3df0);color:#fff;border-radius:28px;padding:clamp(16px,2.4vw,28px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 8px 0 #3f26c4}
+.go h2{color:#fff;margin:0 0 4px}
+.go p{margin:0;color:#ece8ff}
+.go svg{width:88px;height:88px}
+footer{color:var(--mut);font-size:13px;padding-bottom:30px}
+footer p{max-width:none}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 4px}td.bar,th.bar{display:none}.go{grid-template-columns:minmax(0,1fr)}.go svg{display:none}.seg button{padding:0 10px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.chip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:6px">
+ <div class="wrap">
+  <span class="pill"><i></i>1페이지 · 데이터 보고 비교하기 → 다 보면 2페이지에서 탐구해요</span>
+  <h1 id="title">우리가 태어난 해부터 올해까지, 기온을 겹쳐 봅시다</h1>
+  <p class="lede" id="lede">기상청 관측자료를 여는 중이에요…</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<main>
+<section class="band" aria-label="연도별 기온 겹쳐보기">
+ <div class="wrap">
+  <div class="jel">
+   <div class="ctl">
+    <div><label for="stn">관측 지점</label><select id="stn"></select></div>
+    <div><span class="lab">기온 종류</span><div class="seg" id="vVar"><button data-v="tavg" aria-pressed="true">평균</button><button data-v="tmax" aria-pressed="false">최고</button><button data-v="tmin" aria-pressed="false">최저</button></div></div>
+    <div><span class="lab">보는 기간</span><div class="seg" id="vView"><button data-v="year" aria-pressed="true">1년 전체</button><button data-v="winter" aria-pressed="false">겨울 11~3월</button></div></div>
+    <div><span class="lab">선 다듬기</span><div class="seg" id="vSm"><button data-v="1" aria-pressed="false">하루하루</button><button data-v="7" aria-pressed="true">7일 평균</button><button data-v="31" aria-pressed="false">한 달 평균</button></div></div>
+   </div>
+   <div class="chips" id="chips"></div>
+   <div class="chips" id="presets"></div>
+   <div class="fig" id="mainFig"><svg id="main" role="img" aria-label="연도별 기온 겹쳐보기 그래프"></svg><div class="tip" id="tip"></div></div>
+   <p class="note" id="mainNote"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="같은 기간 비교">
+ <div class="wrap grid2">
+  <div class="jel">
+   <h2 id="cmpTitle">같은 기간끼리 비교하기</h2>
+   <p class="note" id="cmpHint" style="margin:0 0 8px"></p>
+   <div class="scroll"><table id="cmp"></table></div>
+  </div>
+  <div class="jel">
+   <h3>비교할 날짜 범위 고르기</h3>
+   <p class="note" style="margin:0 0 6px">위 그래프의 옅은 파랑 구역이 이 범위예요. 아직 끝나지 않은 2026년과 비교할 때는 끝 날짜를 마지막 관측일에 맞춰야 공정해요.</p>
+   <div class="rng"><span>시작</span><output id="aOut"></output><span></span><input type="range" id="rA" min="0" max="364" aria-label="비교 시작 날짜"><span>끝</span><output id="bOut"></output><span></span><input type="range" id="rB" min="0" max="364" aria-label="비교 끝 날짜"></div>
+   <div class="row" id="winPresets"></div>
+   <p class="note">영하일: 최저기온 0℃ 미만 · 결빙일: 최고기온 0℃ 미만 · 폭염일: 최고기온 33℃ 이상 · 열대야: 최저기온 25℃ 이상(간이 기준). 자료가 범위의 90%가 안 되는 해는 순위에서 빼요.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="엘니뇨와 우리나라 겨울">
+ <div class="wrap">
+  <div class="jel">
+   <h2 id="ensoTitle">엘니뇨가 오면 우리 겨울은 따뜻해질까?</h2>
+   <p>엘니뇨는 적도 태평양 동쪽 바다가 평소보다 따뜻해지는 현상이에요. 과학자들은 <b>니뇨3.4 해역</b> 바다 온도가 평소보다 얼마나 높은지를 3개월씩 평균 낸 <b>ONI 지수</b>로 판단해요. +0.5℃ 이상이면 엘니뇨, −0.5℃ 이하면 라니냐, +1.5℃ 이상이면 강한 엘니뇨예요.</p>
+   <div class="grid2" style="margin-top:10px">
+    <div class="panel">
+     <h3>ONI 지수 2015~2026 (빨강 엘니뇨 · 파랑 라니냐)</h3>
+     <div class="fig sm" id="oniFig"><svg id="oni" role="img" aria-label="ONI 지수 막대 그래프"></svg><div class="tip" id="tip2"></div></div>
+    </div>
+    <div class="panel">
+     <h3 id="scTitle">겨울(12~2월) ONI와 겨울 기온 편차</h3>
+     <div class="fig sm" id="scFig"><svg id="sc" role="img" aria-label="ONI와 겨울 기온 산점도"></svg><div class="tip" id="tip3"></div></div>
+    </div>
+   </div>
+   <p class="note" id="scNote"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="2페이지로">
+ <div class="wrap">
+  <div class="go">
+   <svg viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="gj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8aa3"/><stop offset="1" stop-color="#ff3158"/></linearGradient></defs><rect x="30" y="6" width="28" height="60" rx="14" fill="#fff"/><rect x="37" y="30" width="14" height="34" rx="7" fill="url(#gj)"/><circle cx="44" cy="68" r="17" fill="#fff"/><circle cx="44" cy="68" r="11" fill="url(#gj)"/><rect x="39" y="14" width="4" height="10" rx="2" fill="#ffd1dc"/><circle cx="40" cy="64" r="3" fill="#fff" opacity=".8"/></svg>
+   <div>
+    <h2>다 살펴봤나요? 이제 2페이지로 가요</h2>
+    <p>게시판 위쪽의 페이지 목록에서 <b>2페이지 · 탐구 활동지</b>를 누르세요. 그래프에서 찾은 증거를 쓰고, 이번 겨울 기온을 예측해 우리 반 친구들과 비교해요. 쓰다가 그래프가 다시 보고 싶으면 언제든 1페이지로 돌아와도 돼요.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>자료 출처.</b> 기온: 기상청 날씨누리 과거관측 일별자료(종관기상관측 ASOS, 공공누리 제1유형, 원자료는 기상자료개방포털 data.kma.go.kr). 엘니뇨: 미국 해양대기청(NOAA) 기후예측센터 ONI 지수.</p>
+  <p id="foot"></p>
+  <p>읽는 법. 2월 29일은 다른 해와 맞추려고 빼고 그렸어요. ‘7일 평균’, ‘한 달 평균’은 그날을 가운데 두고 앞뒤 날의 기온을 평균한 선이에요. 겨울별 엘니뇨 구분은 그 겨울 12~2월 ONI 한 값으로 정한 간이 기준이에요(2026-27 겨울은 아직 12~2월 값이 없어 9~11월 값을 씁니다).</p>
+ </div>
+</footer>
+
+<script>
+/*__SCRIPT__*/
+</script>
+</body>
+</html>
