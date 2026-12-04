@@ -107,6 +107,43 @@ def page1_script():
     return js
 
 
+BOOT = """<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>body{{margin:0;background:#f3f0ff;color:#2a2346;font:18px/1.6 "Nanum Gothic","Malgun Gothic",sans-serif}}#boot{{padding:40px 20px;text-align:center}}</style>
+</head>
+<body>
+<div id="boot">화면을 여는 중이에요…</div>
+<script>
+(function(){{var s=document.createElement("script");s.src="{url}";
+s.onerror=function(){{document.getElementById("boot").textContent="화면 파일(cdn.jsdelivr.net)을 열지 못했어요. 인터넷 연결을 확인하고 새로 고쳐 주세요."}};
+document.body.appendChild(s)}})();
+</script>
+</body>
+</html>
+"""
+
+
+def bundle(html, name):
+    """완성된 HTML 한 장을 '스타일+화면+스크립트'를 붙이는 JS 하나로 바꿉니다."""
+    head = html.split("<style>", 1)[0]
+    css = html.split("<style>", 1)[1].split("</style>", 1)[0]
+    body = html.split("<body>", 1)[1].rsplit("<script>", 1)[0]
+    js = html.rsplit("<script>", 1)[1].rsplit("</script>", 1)[0]
+    links = [l for l in head.split("\n") if 'rel="stylesheet"' in l]
+    hrefs = [l.split('href="', 1)[1].split('"', 1)[0] for l in links]
+    out = "(function(){\n"
+    out += "var d=document;" + "".join(f'var l=d.createElement("link");l.rel="stylesheet";l.href={json.dumps(h)};d.head.appendChild(l);' for h in hrefs)
+    out += f"var st=d.createElement(\"style\");st.textContent={json.dumps(css, ensure_ascii=False)};d.head.appendChild(st);\n"
+    out += f"d.body.innerHTML={json.dumps(body, ensure_ascii=False)};\n"
+    out += "})();\n" + js + "\n"
+    with open(os.path.join(HERE, name), "w", encoding="utf-8") as f:
+        f.write(out)
+
+
 def main():
     """자료 파일(kma-data.js)은 jsDelivr 로 공개 저장소에서 불러옵니다. --sha 로 커밋을 고정하세요."""
     global DATA_URL
@@ -130,7 +167,15 @@ def main():
     p2 = open(os.path.join(HERE, "page2.template.html"), encoding="utf-8").read()
     p2 = p2.replace("/*__META__*/null", json.dumps(meta2, ensure_ascii=False, separators=(",", ":")))
     open(os.path.join(HERE, "page2.html"), "w", encoding="utf-8").write(p2)
-    for f in ("kma-data.js", "page1.html", "page2.html"):
+    bundle(p1, "page1.app.js")
+    bundle(p2, "page2.app.js")
+    if "--app-sha" in sys.argv:
+        app = sys.argv[sys.argv.index("--app-sha") + 1]
+        for n, t in (("1", "우리 동네 기온 10년"), ("2", "기온 탐구 활동지")):
+            url = f"https://cdn.jsdelivr.net/gh/jammanbogem-hsy/climatepro1@{app}/jelly/page{n}.app.js"
+            with open(os.path.join(HERE, f"board-page{n}.html"), "w", encoding="utf-8") as f:
+                f.write(BOOT.format(title=t, url=url))
+    for f in ("kma-data.js", "page1.html", "page2.html", "page1.app.js", "page2.app.js"):
         print(f, os.path.getsize(os.path.join(HERE, f)) // 1024, "KB")
 
 
