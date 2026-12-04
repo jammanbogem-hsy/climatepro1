@@ -184,7 +184,7 @@ footer p{max-width:none}
 <script>
 {
 
-const DATA_URLS=["https://cdn.jsdelivr.net/gh/jammanbogem-hsy/climatepro1@main/jelly/kma-data.js","kma-data.js"];
+const DATA_URLS=["https://cdn.jsdelivr.net/gh/jammanbogem-hsy/climatepro1@6e40f9e4cd5718b9ed17b7f2235d2c0bb7e74f72/jelly/kma-data.js","kma-data.js"];
 const loadJS=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>no(new Error("자료 파일을 열 수 없어요"));document.head.appendChild(s)});
 let META=null;
 async function unpack(){
